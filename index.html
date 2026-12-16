@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 大阪自由行行程表（1/4–1/9）</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --surface: #ffffff;
+      --surface-soft: #f8f2e8;
+      --border: #eadfce;
+      --text: #3d342b;
+      --text-muted: #7a6d5f;
+      --primary: #d97736;
+      --primary-light: #fdf0e6;
+      --primary-hover: #c06326;
+      --accent: #4c8c74;
+      --accent-light: #eaf4f0;
+      --cloud: #2b6cb0;
+      --cloud-light: #ebf4ff;
+      --cloud-border: #bee3f8;
+      --warn-bg: #fff8e6;
+      --warn-border: #f3d285;
+      --warn-text: #8c5e12;
+      --danger-bg: #fdf0ed;
+      --danger-border: #efb6ab;
+      --danger-text: #9e3322;
+      --shadow: 0 4px 16px rgba(61, 52, 43, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fff6eb 0%, #fde9d4 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px 22px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 14px; }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 { font-size: 1.55rem; color: #2f261e; }
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--surface-soft); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    button.btn-cloud { background: var(--cloud-light); color: var(--cloud); border-color: var(--cloud-border); font-weight: 600; }
+    button.btn-cloud:hover:not(:disabled) { background: #dcebfa; }
+    button.btn-accent { background: var(--accent-light); color: var(--accent); border-color: #c5e1d6; font-weight: 600; }
+    button.btn-sm { padding: 4px 9px; font-size: 0.8rem; border-radius: 7px; }
+
+    .status-strip {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .cloud-text { color: var(--cloud); font-weight: 600; }
+
+    .fixed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h2 { font-size: 0.98rem; color: var(--primary); margin-bottom: 8px; }
+    .info-list { list-style: none; font-size: 0.88rem; }
+    .info-list li { margin-bottom: 4px; }
+
+    .map-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed var(--primary);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 18px 0 12px;
+      background: var(--surface);
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .search-row input {
+      flex: 1 1 200px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+    }
+
+    .day-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .day-tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .day-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .day-title { font-size: 1.15rem; font-weight: 700; color: #2e241b; }
+    .day-theme {
+      font-size: 0.84rem;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .alert-box {
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .spot-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .spot-card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .spot-main { flex: 1 1 300px; }
+
+    .spot-top-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .step-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #f4cbb0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .area-pill {
+      font-size: 0.76rem;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .lock-pill {
+      font-size: 0.75rem;
+      background: #fff3cd;
+      color: #7c5308;
+      border: 1px solid #f0d078;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .spot-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #2b221a;
+      text-decoration: none;
+    }
+    .spot-title:hover { color: var(--primary); text-decoration: underline; }
+
+    .spot-desc { font-size: 0.9rem; color: #4f4439; margin-top: 3px; }
+    .spot-transit { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+
+    .spot-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .day-footer-edit {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 閱讀模式：隱藏所有編輯控制項，畫面只留乾淨行程 */
+    body.readonly-mode .edit-only { display: none !important; }
+    body:not(.readonly-mode) .readonly-only { display: none !important; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 36, 27, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .form-grid { display: grid; gap: 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.field-label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="time"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .option-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fffdf9;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #2f261e;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body class="readonly-mode">
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div>
+          <h1>2027 大阪六天五夜自由行行程表</h1>
+          <p class="subtitle">2027/01/04（一）– 2027/01/09（六）｜三人輕鬆步調・排除百貨・勝尾寺唯一爬山</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn-primary readonly-only" onclick="setEditMode(true)">✏️ 編輯行程</button>
+          <button class="btn-accent edit-only" onclick="setEditMode(false)">📖 完成閱讀</button>
+          <button class="btn-cloud" onclick="pullFromCloud(true)">⬇️ 同步最新</button>
+          <button class="edit-only" onclick="openMoreToolsModal()">⋯ 更多</button>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div>
+          <span class="readonly-only" style="color:var(--accent); font-weight:600;">📖 閱讀模式</span>
+          <span class="edit-only" style="color:var(--primary); font-weight:600;">✏️ 編輯模式（增減景點後按「⚡ 一鍵排好」自動依路程與營業時間重排）</span>
+        </div>
+        <div class="cloud-text" id="cloudStatusText">☁️ 雲端同步：準備就緒</div>
+      </div>
+
+      <div class="fixed-grid">
+        <div class="info-card">
+          <h2>住宿資訊</h2>
+          <ul class="info-list">
+            <li><strong>飯店：</strong><a class="map-link" href="https://maps.app.goo.gl/QgUoVG4265ZHpHrb8?g_st=ic" target="_blank" rel="noopener">ESLEAD HOTEL Osaka Tsuruhashi ↗</a></li>
+            <li><strong>地址：</strong>16-3 Ajiharacho, Tennoji Ward, Osaka, 543-0023, Japan</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>中華航空航班</h2>
+          <ul class="info-list">
+            <li><strong>1/4（一）CI 0156：</strong>08:05 桃園 → 11:35 關西</li>
+            <li><strong>1/9（六）CI 0173：</strong>19:00 關西 → 21:25 桃園</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>行程原則</h2>
+          <ul class="info-list">
+            <li><strong>步調：</strong>單段步行不超過 40 分鐘、不排百貨公司</li>
+            <li><strong>固定：</strong>1/7 環球影城主場日；勝尾寺為唯一爬山行程</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="搜尋景點、餐廳或區域（例如：宇治、勝尾寺、烏龍麵）..." oninput="onSearchChange()" />
+      <button class="btn-sm" id="clearSearchBtn" style="display:none;" onclick="resetSearch()">清除</button>
+      <span id="searchCount" style="font-size:0.82rem; color:var(--text-muted);"></span>
+    </div>
+
+    <div class="day-tabs" id="dayTabs"></div>
+    <div id="itineraryContainer"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="onBackdropClick(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">設定</h3>
+        <button class="btn-sm" onclick="closeModal()">關閉</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "osaka_2027_clean_v1";
+    const CLOUD_CFG_KEY = "osaka_2027_jsonbin_cfg";
+    const PRESET_BIN_ID = "6b1eac659ae09061bbabc5ba";
+    const PRESET_API_KEY = "$2a$10$7yZ3IheH4QtKkIwTPawvBeM4IM79itXSprIwKdjXk.0QXFonyLkZq";
+
+    // 住宿基準：ESLEAD HOTEL Osaka Tsuruhashi
+    const HOTEL_COORDS = { lat: 34.6648, lng: 135.5290 };
+
+    function makeHours(mon, tue, wed, thu, fri, sat, sun) {
+      return { 1: mon, 2: tue, 3: wed, 4: thu, 5: fri, 6: sat, 0: sun };
+    }
+
+    // 精簡、少折返、不早起趕路的 6 天行程（每站皆附真實營業時間）
+    const DEFAULT_ITINERARY = [
+      {
+        day: 1,
+        date: "2027/01/04（一）",
+        weekday: 1,
+        title: "Day 1｜抵達大阪・入住鶴橋飯店與難波／道頓堀晚餐",
+        theme: "抵達放行李＋平地散步＋暖胃晚餐",
+        spots: [
+          {
+            id: "d1-1",
+            start: "08:05",
+            end: "14:30",
+            transitMin: 60,
+            fixedTime: true,
+            name: "關西國際機場 → ESLEAD HOTEL Osaka Tsuruhashi",
+            area: "機場／鶴橋",
+            coords: { lat: 34.6648, lng: 135.5290 },
+            hoursByWeekday: makeHours("00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59"),
+            desc: "搭 CI 0156（11:35 抵）前往 ESLEAD HOTEL Osaka Tsuruhashi 辦理入住。",
+            transit: "CI 0156＋機場電車轉步行",
+            mapQuery: "ESLEAD HOTEL Osaka Tsuruhashi"
+          },
+          {
+            id: "d1-2",
+            start: "14:50",
+            end: "16:00",
+            transitMin: 20,
+            fixedTime: false,
+            name: "難波八阪神社",
+            area: "難波",
+            coords: { lat: 34.6612, lng: 135.5012 },
+            hoursByWeekday: makeHours("06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00"),
+            desc: "參拜巨大獅子殿，平地小巧好走，17:00 前逛完。",
+            transit: "自飯店搭電車至難波站步行約 10 分鐘",
+            mapQuery: "難波八阪神社"
+          },
+          {
+            id: "d1-3",
+            start: "16:20",
+            end: "17:45",
+            transitMin: 15,
+            fixedTime: false,
+            name: "夫婦善哉紅豆湯 & 丸福珈琲店 千日前本店",
+            area: "千日前／道頓堀",
+            coords: { lat: 34.6656, lng: 135.5042 },
+            hoursByWeekday: makeHours("08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00"),
+            desc: "坐下來喝熱紅豆湯或老派咖啡歇腳暖身。",
+            transit: "難波八阪神社步行約 12–15 分鐘",
+            mapQuery: "丸福珈琲店 千日前本店"
+          },
+          {
+            id: "d1-4",
+            start: "18:05",
+            end: "19:45",
+            transitMin: 15,
+            fixedTime: false,
+            name: "Tsurutontan Soemoncho（宗右衛門町烏龍麵）",
+            area: "道頓堀／難波",
+            coords: { lat: 34.6686, lng: 135.5032 },
+            hoursByWeekday: makeHours("11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59"),
+            desc: "暖胃烏龍麵晚餐，餐後搭車回鶴橋飯店休息。",
+            transit: "道頓堀步行約 8 分鐘，餐後搭車回飯店",
+            mapQuery: "Tsurutontan Soemoncho"
+          }
+        ]
+      },
+      {
+        day: 2,
+        date: "2027/01/05（二）",
+        weekday: 2,
+        title: "Day 2｜宇治平地散步・伏見稻荷山腳・難波晚餐",
+        theme: "京都文化＋抹茶體驗（從容出門）",
+        spots: [
+          {
+            id: "d2-1",
+            start: "09:30",
+            end: "11:20",
+            transitMin: 75,
+            fixedTime: false,
+            name: "平等院",
+            area: "宇治",
+            coords: { lat: 34.8893, lng: 135.8077 },
+            hoursByWeekday: makeHours("08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30"),
+            desc: "世界遺產平等院與平緩庭園步道，不需摸黑早起。",
+            transit: "自鶴橋搭電車轉京阪線至宇治站步行約 10 分鐘",
+            mapQuery: "平等院"
+          },
+          {
+            id: "d2-2",
+            start: "11:30",
+            end: "13:05",
+            transitMin: 10,
+            fixedTime: false,
+            name: "伊藤久右衛門 平等院店 & 泉園銘茶本舗",
+            area: "宇治",
+            coords: { lat: 34.8904, lng: 135.8065 },
+            hoursByWeekday: makeHours("09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30"),
+            desc: "表參道享用抹茶點心、午餐與茶葉伴手禮。",
+            transit: "平等院步行約 3–5 分鐘",
+            mapQuery: "伊藤久右衛門 平等院店"
+          },
+          {
+            id: "d2-3",
+            start: "13:50",
+            end: "15:30",
+            transitMin: 40,
+            fixedTime: false,
+            name: "伏見稻荷大社（山腳與前段千本鳥居）",
+            area: "京都伏見",
+            coords: { lat: 34.9671, lng: 135.7727 },
+            hoursByWeekday: makeHours("00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59"),
+            desc: "只逛山腳本殿與前段千本鳥居，不爬山頂留體力。",
+            transit: "宇治搭京阪電車至伏見稻荷站步行約 5 分鐘",
+            mapQuery: "伏見稻荷大社"
+          },
+          {
+            id: "d2-4",
+            start: "16:50",
+            end: "18:40",
+            transitMin: 65,
+            fixedTime: false,
+            name: "Sushi Sakaba Sashisu（難波壽司晚餐）",
+            area: "難波",
+            coords: { lat: 34.6645, lng: 135.5015 },
+            hoursByWeekday: makeHours("11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00"),
+            desc: "回難波吃壽司晚餐，再搭車回鶴橋飯店休息。",
+            transit: "自京都返回大阪難波約 60–65 分鐘",
+            mapQuery: "Sushi Sakaba Sashisu Namba"
+          }
+        ]
+      },
+      {
+        day: 3,
+        date: "2027/01/06（三）",
+        weekday: 3,
+        title: "Day 3｜勝尾寺（唯一爬山日）・梅田午餐與茶屋放空",
+        theme: "唯一爬山日＋午後靜態休憩",
+        spots: [
+          {
+            id: "d3-1",
+            start: "09:15",
+            end: "12:15",
+            transitMin: 65,
+            fixedTime: false,
+            name: "勝尾寺",
+            area: "箕面山區",
+            coords: { lat: 34.8648, lng: 135.4926 },
+            hoursByWeekday: makeHours("08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-18:00", "08:00-17:00"),
+            desc: "全趟唯一爬山參拜，沿山坡慢慢逛達摩並保留休息時間。",
+            transit: "自鶴橋搭 Metro 至箕面萱野站轉車前往勝尾寺",
+            mapQuery: "勝尾寺"
+          },
+          {
+            id: "d3-2",
+            start: "13:15",
+            end: "14:45",
+            transitMin: 40,
+            fixedTime: false,
+            name: "grenier 梅田店（午餐與千層酥）",
+            area: "梅田",
+            coords: { lat: 34.7024, lng: 135.4959 },
+            hoursByWeekday: makeHours("10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00"),
+            desc: "下山搭御堂筋線到梅田用餐吃甜點，不逛百貨。",
+            transit: "箕面萱野搭御堂筋線至梅田站步行約 5–8 分鐘",
+            mapQuery: "grenier 梅田店"
+          },
+          {
+            id: "d3-3",
+            start: "15:15",
+            end: "17:15",
+            transitMin: 20,
+            fixedTime: false,
+            name: "茶藝館 wad omotenashi cafe",
+            area: "心齋橋／南船場",
+            coords: { lat: 34.6776, lng: 135.5016 },
+            hoursByWeekday: makeHours("12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00"),
+            desc: "喝熱茶配和菓子，讓爬完山的雙腿坐著放鬆。",
+            transit: "梅田搭御堂筋線至心齋橋站步行約 5 分鐘",
+            mapQuery: "wad omotenashi cafe Osaka"
+          },
+          {
+            id: "d3-4",
+            start: "17:45",
+            end: "19:30",
+            transitMin: 20,
+            fixedTime: false,
+            name: "通天閣 & 新世界晚餐",
+            area: "新世界",
+            coords: { lat: 34.6525, lng: 135.5063 },
+            hoursByWeekday: makeHours("09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45"),
+            desc: "看夜景與吃晚餐，再順路搭車回鶴橋飯店。",
+            transit: "心齋橋搭地鐵至新世界／動物園前站",
+            mapQuery: "通天閣"
+          }
+        ]
+      },
+      {
+        day: 4,
+        date: "2027/01/07（四）",
+        weekday: 4,
+        title: "Day 4｜日本環球影城全日暢玩",
+        theme: "主題樂園主場日・量力而為",
+        spots: [
+          {
+            id: "d4-1",
+            start: "08:30",
+            end: "20:00",
+            transitMin: 40,
+            fixedTime: true,
+            name: "日本環球影城（Universal Studios Japan）",
+            area: "此花區櫻島",
+            coords: { lat: 34.6654, lng: 135.4323 },
+            hoursByWeekday: makeHours("08:30-21:00", "08:30-21:00", "08:30-21:00", "08:30-21:00", "08:30-21:00", "08:00-22:00", "08:00-22:00"),
+            desc: "全日暢玩環球影城，適時穿插室內餐廳與劇場休息保暖。",
+            transit: "自鶴橋搭 JR 環狀線至西九條轉夢咲線至 Universal City 站",
+            mapQuery: "日本環球影城"
+          }
+        ]
+      },
+      {
+        day: 5,
+        date: "2027/01/08（五）",
+        weekday: 5,
+        title: "Day 5｜阪堺電車＆住吉大社・北濱河畔・中之島美術館",
+        theme: "路面電車＋河畔咖啡＋室內美術館",
+        spots: [
+          {
+            id: "d5-1",
+            start: "09:30",
+            end: "11:20",
+            transitMin: 25,
+            fixedTime: false,
+            name: "阪堺電車（懷舊路面電車）→ 住吉大社",
+            area: "住吉區",
+            coords: { lat: 34.6126, lng: 135.4932 },
+            hoursByWeekday: makeHours("06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00"),
+            desc: "搭懷舊路面電車逛住吉大社與反橋，全程平地好走。",
+            transit: "自飯店搭車前往阪堺電車／住吉大社約 25 分鐘",
+            mapQuery: "住吉大社"
+          },
+          {
+            id: "d5-2",
+            start: "11:50",
+            end: "13:30",
+            transitMin: 25,
+            fixedTime: false,
+            name: "grenier 北濱店 & Ult Coffee Roasters",
+            area: "北濱",
+            coords: { lat: 34.6912, lng: 135.5078 },
+            hoursByWeekday: makeHours("10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00"),
+            desc: "北濱河畔午餐與手沖咖啡，順路往北接中之島。",
+            transit: "住吉搭電車至北濱站約 25 分鐘",
+            mapQuery: "grenier 北濱店"
+          },
+          {
+            id: "d5-3",
+            start: "13:50",
+            end: "16:15",
+            transitMin: 15,
+            fixedTime: false,
+            name: "大阪中之島美術館",
+            area: "中之島",
+            coords: { lat: 34.6926, lng: 135.4918 },
+            hoursByWeekday: makeHours("CLOSED", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00"),
+            desc: "17:00 閉館前參觀室內展覽與休息，暖氣充足好走。",
+            transit: "北濱步行或搭一站地鐵至中之島／肥後橋約 15 分鐘",
+            mapQuery: "大阪中之島美術館"
+          },
+          {
+            id: "d5-4",
+            start: "16:45",
+            end: "18:30",
+            transitMin: 25,
+            fixedTime: false,
+            name: "Makino 難波千日前店（現炸天婦羅晚餐）",
+            area: "難波",
+            coords: { lat: 34.6634, lng: 135.5038 },
+            hoursByWeekday: makeHours("11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30"),
+            desc: "難波享用現炸天婦羅晚餐，隨後搭車回鶴橋飯店。",
+            transit: "中之島搭地鐵至難波站約 20–25 分鐘",
+            mapQuery: "Makino 難波千日前店"
+          }
+        ]
+      },
+      {
+        day: 6,
+        date: "2027/01/09（六）",
+        weekday: 6,
+        title: "Day 6｜木津市場早午餐・大阪城公園散步・返台（CI 0173）",
+        theme: "平地散步＋從容前往機場",
+        spots: [
+          {
+            id: "d6-1",
+            start: "09:15",
+            end: "10:45",
+            transitMin: 20,
+            fixedTime: false,
+            name: "木津市場（海鮮丼早午餐）",
+            area: "難波南",
+            coords: { lat: 34.6562, lng: 135.4998 },
+            hoursByWeekday: makeHours("06:00-13:00", "06:00-13:00", "CLOSED", "06:00-13:00", "06:00-13:00", "06:00-13:00", "CLOSED"),
+            desc: "上午前往木津市場吃海鮮丼早午餐，避開午間收攤。",
+            transit: "自鶴橋飯店搭電車前往木津市場約 20 分鐘",
+            mapQuery: "木津市場"
+          },
+          {
+            id: "d6-2",
+            start: "11:10",
+            end: "13:30",
+            transitMin: 25,
+            fixedTime: false,
+            name: "大阪城公園 & HOOP COFFEE（不爬天守閣）",
+            area: "大阪城",
+            coords: { lat: 34.6873, lng: 135.5262 },
+            hoursByWeekday: makeHours("11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00"),
+            desc: "公園平地散步喝咖啡，13:30 結束後回飯店取行李。",
+            transit: "木津市場搭電車至大阪城公園約 25 分鐘",
+            mapQuery: "大阪城公園"
+          },
+          {
+            id: "d6-3",
+            start: "15:00",
+            end: "21:25",
+            transitMin: 60,
+            fixedTime: true,
+            name: "回飯店取行李 → 關西國際機場（CI 0173 返台）",
+            area: "鶴橋／關西機場",
+            coords: { lat: 34.4320, lng: 135.2304 },
+            hoursByWeekday: makeHours("00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59"),
+            desc: "回 ESLEAD HOTEL Osaka Tsuruhashi 取行李後前往關西機場，搭 19:00 CI 0173 返台。",
+            transit: "自飯店搭電車前往關西機場＋CI 0173 航班",
+            mapQuery: "關西國際機場"
+          }
+        ]
+      }
+    ];
+
+    const CANDIDATE_SPOTS = [
+      { name: "生駒登山纜車（貓咪／蛋糕造型小火車）", area: "奈良生駒", transitMin: 45, coords: { lat: 34.6778, lng: 135.7024 }, hoursByWeekday: makeHours("07:10-21:30", "07:10-21:30", "07:10-21:30", "07:10-21:30", "07:10-21:30", "07:10-21:30", "07:10-21:30"), desc: "1月正常營運的可愛登山纜車，免爬山。", transit: "自鶴橋搭近鐵前往生駒站轉纜車", mapQuery: "生駒ケーブル 鳥居前駅" },
+      { name: "嵐電（京福電氣鐵道）＋嵐山渡月橋平地散步", area: "京都嵐山", transitMin: 75, coords: { lat: 35.0147, lng: 135.6775 }, hoursByWeekday: makeHours("06:00-23:00", "06:00-23:00", "06:00-23:00", "06:00-23:00", "06:00-23:00", "06:00-23:00", "06:00-23:00"), desc: "冬季改搭懷舊單節路面電車「嵐電」，平地逛渡月橋。", transit: "搭電車前往京都嵐山", mapQuery: "嵐山駅 嵐電" },
+      { name: "Melt Chocolate", area: "心齋橋／難波", transitMin: 20, coords: { lat: 34.6680, lng: 135.5015 }, hoursByWeekday: makeHours("11:00-20:00", "11:00-20:00", "11:00-20:00", "11:00-20:00", "11:00-20:00", "11:00-20:00", "11:00-20:00"), desc: "濃郁巧克力飲品與甜點，適合坐著休息。", transit: "心齋橋／難波步行約 6 分鐘", mapQuery: "Melt Chocolate Osaka" },
+      { name: "OBRA MATCHA Shinsaibashi", area: "心齋橋", transitMin: 20, coords: { lat: 34.6728, lng: 135.5008 }, hoursByWeekday: makeHours("13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00"), desc: "質感抹茶飲品專賣店，喝杯熱抹茶歇腳。", transit: "心齋橋站步行約 5 分鐘", mapQuery: "OBRA MATCHA Shinsaibashi" },
+      { name: "海遊館（室內水族館）", area: "大阪港", transitMin: 40, coords: { lat: 34.6545, lng: 135.4290 }, hoursByWeekday: makeHours("10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00"), desc: "全室內水族館，冬天吹暖氣看鯨鯊。", transit: "搭地鐵轉中央線至大阪港站", mapQuery: "海遊館" },
+      { name: "LOHE COFFEE & COFFEE COCKTAIL", area: "梅田／北區", transitMin: 28, coords: { lat: 34.7052, lng: 135.4985 }, hoursByWeekday: makeHours("11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00"), desc: "精品咖啡館，不逛百貨的中場休息站。", transit: "梅田步行約 8 分鐘", mapQuery: "LOHE COFFEE Osaka" },
+      { name: "neel nakazakicho（中崎町老屋咖啡）", area: "中崎町", transitMin: 30, coords: { lat: 34.7068, lng: 135.5054 }, hoursByWeekday: makeHours("10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30"), desc: "老屋咖啡館與可麗餅，巷弄安靜好走。", transit: "中崎町站步行約 4 分鐘", mapQuery: "neel nakazakicho" },
+      { name: "東大寺 & 奈良公園平地看小鹿", area: "奈良", transitMin: 55, coords: { lat: 34.6890, lng: 135.8398 }, hoursByWeekday: makeHours("08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00"), desc: "自鶴橋搭近鐵直達奈良，平地看小鹿與參拜。", transit: "自鶴橋搭近鐵直達近鐵奈良站", mapQuery: "東大寺" }
+    ];
+
+    const AREA_COORDS = {
+      "機場": { lat: 34.4320, lng: 135.2304 },
+      "鶴橋": { lat: 34.6648, lng: 135.5290 },
+      "天王寺": { lat: 34.6465, lng: 135.5135 },
+      "難波": { lat: 34.6645, lng: 135.5015 },
+      "道頓堀": { lat: 34.6686, lng: 135.5023 },
+      "千日前": { lat: 34.6640, lng: 135.5045 },
+      "心齋橋": { lat: 34.6728, lng: 135.5008 },
+      "梅田": { lat: 34.7024, lng: 135.4959 },
+      "中崎町": { lat: 34.7068, lng: 135.5054 },
+      "中之島": { lat: 34.6926, lng: 135.4918 },
+      "北濱": { lat: 34.6912, lng: 135.5078 },
+      "環球": { lat: 34.6654, lng: 135.4323 },
+      "大阪港": { lat: 34.6545, lng: 135.4290 },
+      "住吉": { lat: 34.6126, lng: 135.4932 },
+      "大阪城": { lat: 34.6873, lng: 135.5262 },
+      "勝尾寺": { lat: 34.8648, lng: 135.4926 },
+      "宇治": { lat: 34.8893, lng: 135.8077 },
+      "伏見": { lat: 34.9671, lng: 135.7727 },
+      "嵐山": { lat: 35.0147, lng: 135.6775 },
+      "奈良": { lat: 34.6851, lng: 135.8048 },
+      "生駒": { lat: 34.6778, lng: 135.7024 }
+    };
+
+    const KNOWN_HOURS_BY_KEYWORD = [
+      { keys: ["難波八阪神社"], hours: makeHours("06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00", "06:00-17:00") },
+      { keys: ["丸福珈琲", "夫婦善哉"], hours: makeHours("08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00", "08:00-23:00") },
+      { keys: ["tsurutontan", "宗右衛門町"], hours: makeHours("11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59", "11:00-23:59") },
+      { keys: ["平等院"], hours: makeHours("08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30", "08:45-17:30") },
+      { keys: ["伊藤久右衛門", "泉園銘茶"], hours: makeHours("09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30", "09:30-17:30") },
+      { keys: ["伏見稻荷"], hours: makeHours("00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59") },
+      { keys: ["sashisu"], hours: makeHours("11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00", "11:00-22:00") },
+      { keys: ["勝尾寺"], hours: makeHours("08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-17:00", "08:00-18:00", "08:00-17:00") },
+      { keys: ["grenier 梅田", "grenier梅田"], hours: makeHours("10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00", "10:00-20:00") },
+      { keys: ["grenier 北濱", "grenier北濱", "ult coffee"], hours: makeHours("10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00") },
+      { keys: ["wad"], hours: makeHours("12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00", "12:00-19:00") },
+      { keys: ["通天閣"], hours: makeHours("09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45", "09:00-21:45") },
+      { keys: ["環球影城", "universal studios"], hours: makeHours("08:30-21:00", "08:30-21:00", "08:30-21:00", "08:30-21:00", "08:30-21:00", "08:00-22:00", "08:00-22:00") },
+      { keys: ["阪堺電車", "住吉大社"], hours: makeHours("06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00", "06:30-17:00") },
+      { keys: ["中之島美術館"], hours: makeHours("CLOSED", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00", "10:00-17:00") },
+      { keys: ["makino"], hours: makeHours("11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30", "11:00-21:30") },
+      { keys: ["木津市場"], hours: makeHours("06:00-13:00", "06:00-13:00", "CLOSED", "06:00-13:00", "06:00-13:00", "06:00-13:00", "CLOSED") },
+      { keys: ["大阪城公園", "hoop coffee"], hours: makeHours("11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00", "11:00-17:00") },
+      { keys: ["obra matcha"], hours: makeHours("13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00", "13:00-19:00") },
+      { keys: ["lohe coffee"], hours: makeHours("11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00", "11:00-23:00") },
+      { keys: ["neel"], hours: makeHours("10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30", "10:00-20:30") },
+      { keys: ["京うな和"], hours: makeHours("10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00") }
+    ];
+
+    let itinerary = [];
+    let dayFilter = "all";
+    let isEditing = false;
+    let searchText = "";
+    let modalCtx = null;
+    let cloudCfg = { binId: PRESET_BIN_ID, apiKey: PRESET_API_KEY };
+    let syncTimer = null;
+    let lastSyncMs = 0;
+    let dirtyFlag = false;
+
+    function timeToMin(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return null;
+      const p = hhmm.split(":");
+      const h = Number(p[0]);
+      const m = Number(p[1]);
+      if (isNaN(h) || isNaN(m)) return null;
+      return h * 60 + m;
+    }
+
+    function minToTime(mins) {
+      const c = Math.max(0, Math.min(23 * 60 + 59, Math.round(mins)));
+      return `${String(Math.floor(c / 60)).padStart(2, "0")}:${String(c % 60).padStart(2, "0")}`;
+    }
+
+    function fmtDur(mins) {
+      if (mins <= 0) return "";
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}小時${m}分`;
+      if (h > 0) return `${h}小時`;
+      return `${m}分`;
+    }
+
+    function getCoords(spot) {
+      if (spot && spot.coords && typeof spot.coords.lat === "number") return spot.coords;
+      const hay = ((spot.area || "") + " " + (spot.name || "")).toLowerCase();
+      for (const entry of Object.entries(AREA_COORDS)) {
+        if (hay.includes(entry[0].toLowerCase())) return entry[1];
+      }
+      return HOTEL_COORDS;
+    }
+
+    function distKm(c1, c2) {
+      const R = 6371;
+      const dLat = (c2.lat - c1.lat) * Math.PI / 180;
+      const dLng = (c2.lng - c1.lng) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(c1.lat * Math.PI / 180) * Math.cos(c2.lat * Math.PI / 180) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function estTravelMin(a, b) {
+      const d = distKm(getCoords(a), getCoords(b));
+      if (d < 0.8) return 10;
+      if (d < 3.0) return 18;
+      if (d < 8.0) return 30;
+      if (d < 20.0) return 50;
+      return Math.round(65 + (d - 20) * 1.2);
+    }
+
+    function getWeekday(dayObj) {
+      if (typeof dayObj.weekday === "number") return dayObj.weekday;
+      const map = { "日": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6 };
+      const m = (dayObj.date || "").match(/（([日一二三四五六])）/);
+      return m ? map[m[1]] : (dayObj.day % 7);
+    }
+
+    function parseHours(hStr) {
+      if (!hStr || hStr.toUpperCase() === "CLOSED") return { closed: true };
+      const parts = hStr.replace(/\s+/g, "").split("-");
+      if (parts.length !== 2) return { closed: false, openMin: 0, closeMin: 1439, label: hStr };
+      const o = timeToMin(parts[0]);
+      const c = timeToMin(parts[1]);
+      if (o === null || c === null) return { closed: false, openMin: 0, closeMin: 1439, label: hStr };
+      return { closed: false, openMin: o, closeMin: c, label: `${parts[0]}–${parts[1]}` };
+    }
+
+    function enrichHours(spot) {
+      if (!spot.hoursByWeekday) {
+        const hay = ((spot.name || "") + " " + (spot.mapQuery || "")).toLowerCase();
+        for (const entry of KNOWN_HOURS_BY_KEYWORD) {
+          if (entry.keys.some(k => hay.includes(k.toLowerCase()))) {
+            spot.hoursByWeekday = Object.assign({}, entry.hours);
+            break;
+          }
+        }
+        if (!spot.hoursByWeekday) {
+          spot.hoursByWeekday = makeHours("09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00");
+        }
+      }
+      return spot;
+    }
+
+    function getHoursIssue(spot, weekday) {
+      const h = parseHours((spot.hoursByWeekday && spot.hoursByWeekday[weekday]) || "09:00-20:00");
+      const w = ["日", "一", "二", "三", "四", "五", "六"][weekday];
+      if (h.closed) return `週${w}公休`;
+      const s = timeToMin(spot.start);
+      const e = timeToMin(spot.end);
+      if (s !== null && s < h.openMin) return `早於開店（${minToTime(h.openMin)}營業）`;
+      if (e !== null && e > h.closeMin) return `晚於打烊（${minToTime(h.closeMin)}結束）`;
+      return "";
+    }
+
+    // 核心一鍵排好：保留固定行程（🔒）時間，其餘站點依路程順暢度、交通時間與營業時間重排
+    function arrangeDay(dayIdx, sortByRoute = true) {
+      const dObj = itinerary[dayIdx];
+      if (!dObj) return;
+      const wk = getWeekday(dObj);
+      let list = dObj.spots.slice();
+
+      if (sortByRoute && list.length > 1) {
+        const fixedMap = list.map(sp => Boolean(sp.fixedTime));
+        const openFree = list.filter((sp, idx) => !fixedMap[idx] && !parseHours((sp.hoursByWeekday && sp.hoursByWeekday[wk]) || "09:00-20:00").closed);
+        const closedFree = list.filter((sp, idx) => !fixedMap[idx] && parseHours((sp.hoursByWeekday && sp.hoursByWeekday[wk]) || "09:00-20:00").closed);
+
+        const ordered = [];
+        let curCoord = (list[0] && list[0].fixedTime) ? getCoords(list[0]) : HOTEL_COORDS;
+        const pool = openFree.slice();
+
+        while (pool.length > 0) {
+          let bestI = 0;
+          let bestD = Infinity;
+          for (let i = 0; i < pool.length; i++) {
+            const km = distKm(curCoord, getCoords(pool[i]));
+            if (km < bestD) { bestD = km; bestI = i; }
+          }
+          const picked = pool.splice(bestI, 1)[0];
+          ordered.push(picked);
+          curCoord = getCoords(picked);
+        }
+
+        const mergedFree = ordered.concat(closedFree);
+        let ptr = 0;
+        list = list.map((sp, idx) => fixedMap[idx] ? sp : mergedFree[ptr++]);
+      }
+
+      let cursor = null;
+      const hotelNode = { coords: HOTEL_COORDS };
+
+      for (let i = 0; i < list.length; i++) {
+        const sp = list[i];
+        const prev = i > 0 ? list[i - 1] : hotelNode;
+        const s0 = timeToMin(sp.start);
+        const e0 = timeToMin(sp.end);
+        const stay = Math.max(30, (s0 !== null && e0 !== null && e0 > s0) ? (e0 - s0) : 90);
+        const travel = (i === 0 && !sp.fixedTime)
+          ? Math.max(10, Math.min(30, estTravelMin(hotelNode, sp)))
+          : Math.max(10, Math.min(90, Math.max(estTravelMin(prev, sp), sp.transitMin || 15)));
+        sp.transitMin = travel;
+
+        if (sp.fixedTime) {
+          if (e0 !== null) cursor = e0;
+          continue;
+        }
+
+        let startMin = cursor !== null ? (cursor + travel) : (s0 !== null ? s0 : (9 * 60 + 30));
+        const h = parseHours((sp.hoursByWeekday && sp.hoursByWeekday[wk]) || "09:00-20:00");
+
+        if (!h.closed) {
+          if (startMin < h.openMin) startMin = h.openMin;
+          let endMin = startMin + stay;
+          if (endMin > h.closeMin) {
+            const minStart = cursor !== null ? (cursor + travel) : h.openMin;
+            const shifted = Math.max(minStart, h.closeMin - stay);
+            if (shifted + stay <= h.closeMin) {
+              startMin = shifted;
+              endMin = shifted + stay;
+            } else {
+              endMin = h.closeMin;
+              startMin = Math.max(minStart, endMin - Math.max(30, Math.min(stay, endMin - minStart)));
+            }
+          }
+          sp.start = minToTime(startMin);
+          sp.end = minToTime(endMin);
+          cursor = endMin;
+        } else {
+          sp.start = minToTime(startMin);
+          sp.end = minToTime(startMin + stay);
+          cursor = startMin + stay;
+        }
+      }
+
+      dObj.spots = list;
+    }
+
+    function setEditMode(on) {
+      isEditing = Boolean(on);
+      if (isEditing) {
+        document.body.classList.remove("readonly-mode");
+        toast("已開啟編輯模式");
+      } else {
+        document.body.classList.add("readonly-mode");
+        if (dirtyFlag) pushToCloud(true);
+        toast("已切回閱讀模式");
+      }
+    }
+
+    function toggleFixed(dayIdx, spotIdx) {
+      const sp = itinerary[dayIdx].spots[spotIdx];
+      sp.fixedTime = !sp.fixedTime;
+      saveLocal();
+      renderItinerary();
+      toast(sp.fixedTime ? `已鎖定「${sp.name}」時間` : `已解除「${sp.name}」固定`);
+    }
+
+    function oneClickArrange(dayIdx) {
+      arrangeDay(dayIdx, true);
+      saveLocal();
+      renderItinerary();
+      toast(`已依路程與營業時間排好 Day ${itinerary[dayIdx].day}`);
+    }
+
+    function removeSpot(dayIdx, spotIdx) {
+      const removed = itinerary[dayIdx].spots.splice(spotIdx, 1)[0];
+      arrangeDay(dayIdx, false);
+      saveLocal();
+      renderItinerary();
+      toast(`已移除「${removed.name}」並重排剩餘行程`);
+    }
+
+    function openEditTime(dayIdx, spotIdx) {
+      modalCtx = { type: "time", dayIdx, spotIdx };
+      const sp = itinerary[dayIdx].spots[spotIdx];
+      document.getElementById("modalTitle").textContent = `調整時間｜${sp.name}`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div><label class="field-label">開始時間</label><input type="time" id="tStart" value="${sp.start}" /></div>
+            <div><label class="field-label">結束時間</label><input type="time" id="tEnd" value="${sp.end}" /></div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+            <button onclick="closeModal()">取消</button>
+            <button class="btn-primary" onclick="saveEditTime()">儲存並順接</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function saveEditTime() {
+      const { dayIdx, spotIdx } = modalCtx;
+      const s = document.getElementById("tStart").value;
+      const e = document.getElementById("tEnd").value;
+      if (timeToMin(e) <= timeToMin(s)) {
+        alert("結束時間必須晚於開始時間");
+        return;
+      }
+      itinerary[dayIdx].spots[spotIdx].start = s;
+      itinerary[dayIdx].spots[spotIdx].end = e;
+      arrangeDay(dayIdx, false);
+      saveLocal();
+      closeModal();
+      renderItinerary();
+      toast("已更新時間");
+    }
+
+    function openAddOrReplace(dayIdx, spotIdx) {
+      modalCtx = { type: spotIdx >= 0 ? "replace" : "add", dayIdx, spotIdx };
+      document.getElementById("modalTitle").textContent = spotIdx >= 0 ? "替換景點" : `新增景點至 Day ${itinerary[dayIdx].day}`;
+      const listHtml = CANDIDATE_SPOTS.map((c, idx) => `
+        <div class="option-item">
+          <div>
+            <strong>${c.name}</strong> <span class="area-pill">${c.area}</span>
+            <div style="font-size:0.82rem; color:var(--text-muted);">${c.desc}</div>
+          </div>
+          <button class="btn-sm btn-primary" onclick="pickCandidate(${idx})">加入</button>
+        </div>
+      `).join("");
+
+      document.getElementById("modalBody").innerHTML = `
+        <div style="margin-bottom:10px; font-size:0.85rem; color:var(--text-muted);">選擇順路景點，或直接輸入自訂名稱：</div>
+        ${listHtml}
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);" class="form-grid">
+          <input type="text" id="customSpotName" placeholder="自訂景點或餐廳名稱..." />
+          <div class="form-row-2">
+            <input type="text" id="customSpotArea" placeholder="區域（例如：鶴橋、難波）" />
+            <input type="number" id="customSpotStay" value="90" min="30" max="300" placeholder="停留分鐘" />
+          </div>
+          <button class="btn-primary" onclick="addCustomSpot()">加入自訂地點並一鍵排好</button>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function pickCandidate(idx) {
+      const c = CANDIDATE_SPOTS[idx];
+      const { type, dayIdx, spotIdx } = modalCtx;
+      const newObj = Object.assign({}, c, {
+        id: "sp-" + Date.now(),
+        start: "13:00",
+        end: "14:30",
+        fixedTime: false
+      });
+      if (type === "replace") itinerary[dayIdx].spots[spotIdx] = newObj;
+      else itinerary[dayIdx].spots.push(newObj);
+      arrangeDay(dayIdx, true);
+      saveLocal();
+      closeModal();
+      renderItinerary();
+      toast(`已加入「${c.name}」並自動排順`);
+    }
+
+    function addCustomSpot() {
+      const name = document.getElementById("customSpotName").value.trim();
+      if (!name) { alert("請輸入名稱"); return; }
+      const area = document.getElementById("customSpotArea").value.trim() || "大阪市區";
+      const stay = Math.max(30, Number(document.getElementById("customSpotStay").value) || 90);
+      const { type, dayIdx, spotIdx } = modalCtx;
+      const newObj = {
+        id: "sp-" + Date.now(),
+        start: "13:00",
+        end: minToTime(13 * 60 + stay),
+        transitMin: 20,
+        fixedTime: false,
+        name,
+        area,
+        coords: getCoords({ area, name }),
+        hoursByWeekday: makeHours("09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00", "09:00-20:00"),
+        desc: "自訂行程點",
+        transit: "依路線自動銜接",
+        mapQuery: name
+      };
+      if (type === "replace") itinerary[dayIdx].spots[spotIdx] = newObj;
+      else itinerary[dayIdx].spots.push(newObj);
+      arrangeDay(dayIdx, true);
+      saveLocal();
+      closeModal();
+      renderItinerary();
+      toast(`已加入「${name}」並自動排順`);
+    }
+
+    function openMoreToolsModal() {
+      document.getElementById("modalTitle").textContent = "更多管理功能";
+      document.getElementById("modalBody").innerHTML = `
+        <div class="form-grid">
+          <button class="btn-cloud" onclick="applyCleanDefaultAndPush()">🔄 套用排好行程並覆蓋雲端</button>
+          <button class="btn-primary" onclick="pushToCloud(false)">⬆️ 立即上傳雲端</button>
+          <button onclick="exportJSON()">匯出 JSON</button>
+          <button onclick="closeModal()">關閉</button>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    async function applyCleanDefaultAndPush() {
+      closeModal();
+      itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+      for (let i = 0; i < itinerary.length; i++) arrangeDay(i, true);
+      saveLocal(true);
+      renderTabs();
+      renderItinerary();
+      await pushToCloud(false);
+    }
+
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    function onBackdropClick(e) { if (e.target.id === "modalBackdrop") closeModal(); }
+    function onSearchChange() {
+      searchText = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      document.getElementById("clearSearchBtn").style.display = searchText ? "inline-block" : "none";
+      renderItinerary();
+    }
+    function resetSearch() {
+      document.getElementById("searchInput").value = "";
+      searchText = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      document.getElementById("searchCount").textContent = "";
+      renderItinerary();
+    }
+    function setDayFilter(v) { dayFilter = v; renderTabs(); renderItinerary(); }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function saveLocal(skipCloud) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itinerary));
+      if (!skipCloud) scheduleCloudSync();
+    }
+    function scheduleCloudSync() {
+      dirtyFlag = true;
+      updateCloudText("☁️ 6 秒後自動同步雲端...");
+      if (syncTimer) clearTimeout(syncTimer);
+      const wait = Math.max(6000, 12000 - (Date.now() - lastSyncMs));
+      syncTimer = setTimeout(() => { if (dirtyFlag) pushToCloud(true); }, wait);
+    }
+    function updateCloudText(msg) {
+      const el = document.getElementById("cloudStatusText");
+      if (el) el.textContent = msg;
+    }
+
+    async function pushToCloud(isAuto) {
+      updateCloudText("☁️ 正在儲存到雲端...");
+      try {
+        const payload = { updatedAt: new Date().toLocaleString("zh-TW", { hour12: false }), itinerary };
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${cloudCfg.binId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": cloudCfg.apiKey },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(res.status);
+        lastSyncMs = Date.now();
+        dirtyFlag = false;
+        updateCloudText(`☁️ 已同步（${payload.updatedAt}）`);
+        if (!isAuto) toast("已儲存到雲端");
+      } catch (e) {
+        updateCloudText("☁️ 雲端儲存失敗");
+      }
+    }
+
+    async function pullFromCloud(notify) {
+      updateCloudText("☁️ 正在同步雲端...");
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${cloudCfg.binId}/latest`, {
+          headers: { "X-Master-Key": cloudCfg.apiKey }
+        });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        const rec = data.record;
+        const list = Array.isArray(rec) ? rec : (rec && Array.isArray(rec.itinerary) ? rec.itinerary : null);
+        if (list && list.length > 0) {
+          itinerary = list.map((d, i) => ({
+            ...d,
+            weekday: typeof d.weekday === "number" ? d.weekday : ((i + 1) % 7),
+            spots: (d.spots || []).map(sp => enrichHours(Object.assign({}, sp, { coords: getCoords(sp) })))
+          }));
+          saveLocal(true);
+          renderTabs();
+          renderItinerary();
+          updateCloudText(`☁️ 已連線雲端${rec && rec.updatedAt ? `（${rec.updatedAt}）` : ""}`);
+          if (notify) toast("已同步最新雲端行程");
+        }
+      } catch (e) {
+        updateCloudText("☁️ 離線／本機模式");
+      }
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(itinerary, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "osaka-2027-itinerary.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const p = JSON.parse(e.target.result);
+          const list = Array.isArray(p) ? p : (p && p.itinerary);
+          if (list && list.length > 0) {
+            itinerary = list;
+            saveLocal();
+            renderTabs();
+            renderItinerary();
+            toast("已匯入行程");
+          }
+        } catch (err) { alert("格式錯誤"); }
+      };
+      r.readAsText(f);
+    }
+
+    function renderTabs() {
+      const el = document.getElementById("dayTabs");
+      let h = `<button class="day-tab ${dayFilter === "all" ? "active" : ""}" onclick="setDayFilter('all')">全部 6 天</button>`;
+      itinerary.forEach(d => {
+        h += `<button class="day-tab ${dayFilter === d.day ? "active" : ""}" onclick="setDayFilter(${d.day})">Day ${d.day}（${d.date.slice(5, 10)}）</button>`;
+      });
+      el.innerHTML = h;
+    }
+
+    function renderItinerary() {
+      const cont = document.getElementById("itineraryContainer");
+      let list = dayFilter === "all" ? itinerary : itinerary.filter(d => d.day === dayFilter);
+      let count = 0;
+
+      if (searchText) {
+        list = list.map(d => {
+          const m = d.spots.filter(sp => (`${sp.name} ${sp.area} ${sp.desc}`).toLowerCase().includes(searchText));
+          count += m.length;
+          return Object.assign({}, d, { spots: m });
+        }).filter(d => d.spots.length > 0);
+        const cEl = document.getElementById("searchCount");
+        if (cEl) cEl.textContent = `${count} 筆`;
+      }
+
+      cont.innerHTML = list.map(dObj => {
+        const dIdx = itinerary.findIndex(x => x.day === dObj.day);
+        const wk = getWeekday(dObj);
+        const issues = [];
+        dObj.spots.forEach(sp => {
+          const hErr = getHoursIssue(sp, wk);
+          if (hErr) issues.push(`「${sp.name}」${hErr}`);
+        });
+
+        const alertHtml = issues.length > 0
+          ? `<div class="alert-box">⚠️ 營業時間提醒：${issues.join("、")}（編輯模式下按「⚡ 一鍵排好」可自動調整）</div>`
+          : "";
+
+        const cardsHtml = dObj.spots.map((sp, sIdx) => {
+          const sMin = timeToMin(sp.start);
+          const eMin = timeToMin(sp.end);
+          const dur = (sMin !== null && eMin !== null && eMin > sMin) ? fmtDur(eMin - sMin) : "";
+          const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.mapQuery || sp.name)}`;
+
+          return `
+            <div class="spot-card">
+              <div class="spot-main">
+                <div class="spot-top-line">
+                  <span class="step-badge">${sIdx + 1}</span>
+                  <span class="time-pill">${sp.start} – ${sp.end}${dur ? `（${dur}）` : ""}</span>
+                  <span class="area-pill">${sp.area}</span>
+                  ${sp.fixedTime ? `<span class="lock-pill">🔒 固定</span>` : ""}
+                </div>
+                <a class="spot-title" href="${mapHref}" target="_blank" rel="noopener">${sp.name} ↗</a>
+                <p class="spot-desc">${sp.desc}</p>
+                ${sp.transit ? `<div class="spot-transit">交通：${sp.transit}（約 ${sp.transitMin || 15} 分鐘）</div>` : ""}
+              </div>
+              <div class="spot-actions edit-only">
+                <button class="btn-sm" onclick="toggleFixed(${dIdx}, ${sIdx})">${sp.fixedTime ? "🔒 固定" : "🔓 設固定"}</button>
+                <button class="btn-sm" onclick="openEditTime(${dIdx}, ${sIdx})">調時間</button>
+                <button class="btn-sm" onclick="openAddOrReplace(${dIdx}, ${sIdx})">替換</button>
+                <button class="btn-sm" style="color:#b44332;" onclick="removeSpot(${dIdx}, ${sIdx})">移除</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="day-section">
+            <div class="day-header">
+              <div>
+                <div class="day-title">${dObj.date}｜${dObj.title}</div>
+                <span class="day-theme">${dObj.theme}</span>
+              </div>
+              <div class="edit-only">
+                <button class="btn-sm btn-primary" onclick="oneClickArrange(${dIdx})">⚡ 一鍵排好</button>
+              </div>
+            </div>
+            ${alertHtml}
+            <div class="spot-list">${cardsHtml}</div>
+            <div class="day-footer-edit edit-only">
+              <span style="font-size:0.8rem; color:var(--text-muted);">增減行程後按「⚡ 一鍵排好」自動依路程與營業時間重排</span>
+              <button class="btn-sm btn-primary" onclick="openAddOrReplace(${dIdx}, -1)">＋ 新增景點</button>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    async function initApp() {
+      itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+      for (let i = 0; i < itinerary.length; i++) arrangeDay(i, true);
+      document.body.classList.add("readonly-mode");
+      renderTabs();
+      renderItinerary();
+      await pullFromCloud(false);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
